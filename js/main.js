@@ -43,23 +43,17 @@ function renderUpcoming(upcoming) {
   }
 }
 
-/* The poster wall: columns drift at different speeds as you scroll */
-const SPEEDS = [0, -0.08, -0.03, -0.12];
+/* The ribbon: past shows in two rows that slide in opposite directions as you scroll */
 let pastShows = [];
 let year = 'all';
-let columns = 0;
 
-function columnCount() {
-  return innerWidth >= 1100 ? 4 : innerWidth >= 720 ? 3 : 2;
-}
-
-function renderWall() {
-  columns = columnCount();
+function renderRibbon() {
   const shows = year === 'all' ? pastShows : pastShows.filter(c => c.data.startsWith(year));
-  const cols = Array.from({ length: columns }, () => []);
-  shows.forEach((c, i) => cols[i % columns].push(tileHTML(c)));
-  $('wall').innerHTML = cols.map((col, i) =>
-    `<div class="wall__col" data-parallax="${SPEEDS[i]}" data-max="120">${col.join('')}</div>`).join('');
+  const rows = [[], []];
+  // a single short row looks better than two half-empty ones
+  shows.forEach((c, i) => rows[shows.length < 8 ? 0 : i % 2].push(tileHTML(c)));
+  $('ribbon-rows').innerHTML = rows.filter(r => r.length).map((r, i) =>
+    `<div class="ribbon__row" data-track="${i ? -1 : 1}">${r.join('')}</div>`).join('');
   refreshParallax();
 }
 
@@ -68,18 +62,17 @@ function renderYears() {
   $('years').innerHTML = ['all', ...years].map(y =>
     `<button type="button" class="years__btn" data-year="${y}" aria-pressed="${y === year}">${y === 'all' ? 'All' : y}</button>`).join('');
   const first = pastShows.at(-1)?.data.slice(0, 4);
-  $('live-count').textContent = `${pastShows.length} shows since ${first}. Tap a poster for the details.`;
+  $('live-count').textContent = `${pastShows.length} shows since ${first}. Keep scrolling, tap a poster for the details.`;
 }
 
-function bindWall() {
+function bindYears() {
   $('years').addEventListener('click', e => {
     const b = e.target.closest('[data-year]');
     if (!b) return;
     year = b.dataset.year;
     $('years').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    renderWall();
+    renderRibbon();
   });
-  addEventListener('resize', () => { if (columnCount() !== columns) renderWall(); });
 }
 
 /* ---------- show detail ---------- */
@@ -118,8 +111,8 @@ loadShows().then(list => {
   pastShows = past;
   renderUpcoming(upcoming);
   renderYears();
-  renderWall();
-  bindWall();
+  renderRibbon();
+  bindYears();
   bindDialog(list);
   bindIcs(list);
   refreshParallax();

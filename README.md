@@ -25,7 +25,7 @@ La chiave può modificare solo questo repository. Se va persa basta revocarla su
 
 ## Contatti mostrati sul sito
 
-Email `lampasextafeira@gmail.com`, WhatsApp e telefono `+41 77 494 65 34`. Se cambiano, aggiornali in `index.html` (dati strutturati, booking, footer) e in `llms.txt`.
+Email `dom.lampa.music@gmail.com`, WhatsApp e telefono `+41 77 494 65 34`. Se cambiano, aggiornali in `index.html` (dati strutturati, booking, footer) e in `llms.txt`.
 
 ## Ricerca e anteprime
 

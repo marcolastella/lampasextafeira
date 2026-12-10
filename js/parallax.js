@@ -4,7 +4,8 @@
 // data-parallax-x="0.1" same idea sideways, for photos sliding past in the horizontal gallery
 // data-max="110"        caps the movement, in pixels
 // data-fade             fades the hero content out as you scroll away
-// data-hscroll          pins a section and turns vertical scrolling into a sideways ride through its .reel__track
+// data-hscroll          pins a section and turns vertical scrolling into a sideways ride
+// data-track="1"|"-1"   a row inside it: 1 slides left, -1 slides right (they can run in opposite directions)
 //
 // Dispatch `parallax:refresh` on window after adding elements (main.js does it after drawing the shows).
 
@@ -17,7 +18,7 @@ function scan() {
   layersX = [...document.querySelectorAll('[data-parallax-x]')];
   fades = [...document.querySelectorAll('[data-fade]')];
   rides = [...document.querySelectorAll('[data-hscroll]')].map(section => ({
-    section, track: section.querySelector('.reel__track'), distance: 0
+    section, tracks: [...section.querySelectorAll('[data-track]')].map(el => ({ el, dir: Number(el.dataset.track) || 1, distance: 0 })), distance: 0
   }));
 }
 
@@ -30,7 +31,8 @@ function sizeRides() {
   for (const r of rides) {
     if (reduce.matches) { r.section.style.height = ''; r.section.classList.add('is-native'); continue; }
     r.section.classList.remove('is-native');
-    r.distance = Math.max(0, r.track.scrollWidth - innerWidth);
+    r.tracks.forEach(t => { t.distance = Math.max(0, t.el.scrollWidth - innerWidth); });
+    r.distance = Math.max(0, ...r.tracks.map(t => t.distance));
     r.section.style.height = `${innerHeight + r.distance}px`;
   }
 }
@@ -45,7 +47,10 @@ function update() {
     const box = r.section.getBoundingClientRect();
     const span = box.height - vh;
     const p = span > 0 ? Math.min(1, Math.max(0, -box.top / span)) : 0;
-    r.track.style.transform = `translate3d(${(-p * r.distance).toFixed(1)}px, 0, 0)`;
+    for (const t of r.tracks) {
+      const x = t.dir > 0 ? -p * t.distance : -(1 - p) * t.distance;
+      t.el.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+    }
   }
   for (const el of layers) {
     const box = el.parentElement.getBoundingClientRect();
@@ -73,7 +78,7 @@ function start() {
   scan();
   if (reduce.matches) {
     [...layers, ...layersX, ...fades].forEach(el => { el.style.transform = ''; el.style.opacity = ''; });
-    rides.forEach(r => { r.track.style.transform = ''; });
+    rides.forEach(r => r.tracks.forEach(t => { t.el.style.transform = ''; }));
     sizeRides();
     removeEventListener('scroll', onScroll);
     removeEventListener('resize', onResize);

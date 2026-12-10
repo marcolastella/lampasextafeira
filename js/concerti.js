@@ -82,16 +82,19 @@ export function featureHTML(c, { photoBase = '' } = {}) {
   </article>`;
 }
 
-/** Past show: a poster on the wall. Opens the detail dialog. */
+/** Past show: a poster on the ribbon. Every frame has the same shape; the poster sits whole
+ *  inside it, over a blurred copy of itself, so nothing is cropped and nothing leaves a gap. */
 export function tileHTML(c) {
   const p = dateParts(c.data);
   return `
-  <button class="tile${c.foto ? '' : ' tile--text'}" type="button" data-gig="${esc(c.id)}" data-year="${p.year}" aria-haspopup="dialog">
-    ${c.foto ? `<img src="${esc(c.foto)}" alt="" loading="lazy">` : `<span class="tile__big" aria-hidden="true">${p.dd}.${p.mm}</span>`}
+  <button class="tile" type="button" data-gig="${esc(c.id)}" data-year="${p.year}" aria-haspopup="dialog" aria-label="${esc(c.luogo)}, ${esc(c.citta)}, ${p.num} ${p.month} ${p.year}">
+    <span class="tile__frame">${c.foto
+      ? `<img class="tile__bg" src="${esc(c.foto)}" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="${esc(c.foto)}" alt="" loading="lazy">`
+      : `<span class="tile__big" aria-hidden="true">${p.dd}.${p.mm}<small>${p.year}</small></span>`}</span>
     <span class="tile__cap">
       <span class="tile__date">${p.num} ${p.month} ${p.year}</span>
       <span class="tile__venue">${esc(c.luogo)}</span>
-      <span class="tile__city">${esc(c.citta)}${title(c) ? ` · ${esc(title(c))}` : ''}</span>
+      <span class="tile__city">${esc(c.citta)}</span>
     </span>
   </button>`;
 }

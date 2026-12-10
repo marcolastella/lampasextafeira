@@ -35,6 +35,7 @@
   <link rel="icon" href="assets/favicon-128.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="alternate" type="text/markdown" href="https://lampasextafeira.com/llms.txt" title="Lampa Sexta Feira for AI assistants">
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
   <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/hero-dom-lampa-point.webp" imagesrcset="assets/img/hero-dom-lampa-point-900.webp 900w, assets/img/hero-dom-lampa-point.webp 1717w" imagesizes="(max-width: 960px) 100vw, 58vw" fetchpriority="high">
   <link rel="stylesheet" href="css/fonts.css">
@@ -114,12 +115,12 @@
     "Italy",
     "Europe"
    ],
-   "email": "lampasextafeira@gmail.com",
+   "email": "dom.lampa.music@gmail.com",
    "telephone": "+41 77 494 65 34",
    "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "booking",
-    "email": "lampasextafeira@gmail.com",
+    "email": "dom.lampa.music@gmail.com",
     "telephone": "+41 77 494 65 34",
     "url": "https://wa.me/41774946534",
     "availableLanguage": [
@@ -322,7 +323,7 @@
      "name": "How can I book Lampa Sexta Feira?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Write to lampasextafeira@gmail.com or send a WhatsApp message to +41 77 494 65 34 with the date and the venue. The band plays festivals, clubs and private events, and answers in English, Italian and Portuguese. The press kit has photos, bio and technical rider."
+      "text": "Write to dom.lampa.music@gmail.com or send a WhatsApp message to +41 77 494 65 34 with the date and the venue. The band plays festivals, clubs and private events, and answers in English, Italian and Portuguese. The press kit has photos, bio and technical rider."
      }
     },
     {
@@ -412,7 +413,7 @@
         <div id="upcoming" class="upcoming" aria-live="polite">
           <div class="soon">
             <p class="soon__title">new dates coming soon</p>
-            <p>We announce them on Instagram first. Want us on your stage? Write to <a href="mailto:lampasextafeira@gmail.com">lampasextafeira@gmail.com</a> or message us on WhatsApp.</p>
+            <p>We announce them on Instagram first. Want us on your stage? Write to <a href="mailto:dom.lampa.music@gmail.com">dom.lampa.music@gmail.com</a> or message us on WhatsApp.</p>
             <div class="soon__actions">
               <a class="btn btn--solid btn--wa" href="https://wa.me/41774946534?text=Hi%20Lampa%20Sexta%20Feira!%20I%27d%20like%20to%20book%20the%20band.%20Date%3A%20%20%20Venue%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Book on WhatsApp</a>
               <a class="btn" href="https://www.instagram.com/lampasextafeira/" target="_blank" rel="noopener">Follow on Instagram</a>
@@ -420,260 +421,270 @@
           </div>
         </div>
 
-        <div class="wall-head">
-          <h3 class="sub">where we've played</h3>
-          <p class="wall-head__count" id="live-count"></p>
-          <div class="years" id="years" role="group" aria-label="Filter shows by year"></div>
-        </div>
-        <div class="wall" id="wall"><div class="wall__col" data-parallax="0" data-max="120">
-  <button class="tile" type="button" data-gig="2026-07-04-festa-in-valle" data-year="2026" aria-haspopup="dialog">
-    <img src="assets/concerti/2026-07-04-festa-in-valle.webp" alt="" loading="lazy">
+      </div>
+
+      <!-- WHERE WE'VE PLAYED: pinned; two rows of posters slide past in opposite directions -->
+      <div class="ribbon" id="ribbon" data-hscroll>
+        <div class="ribbon__sticky">
+          <div class="ribbon__bg" aria-hidden="true">
+            <img src="assets/img/live-rotonda-palco.webp" alt="" loading="lazy">
+            <div class="bgvideo" data-yt="-TxM3tq_jCI" data-start="420"></div>
+          </div>
+          <div class="wrap wall-head">
+            <h3 class="sub">where we've played</h3>
+            <p class="wall-head__count" id="live-count">31 shows since 2023.</p>
+            <div class="years" id="years" role="group" aria-label="Filter shows by year"></div>
+          </div>
+          <div class="ribbon__rows" id="ribbon-rows"><div class="ribbon__row" data-track="1">
+  <button class="tile" type="button" data-gig="2026-07-04-festa-in-valle" data-year="2026" aria-haspopup="dialog" aria-label="Festa in Valle, Monte Carasso, 4 Jul 2026">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2026-07-04-festa-in-valle.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2026-07-04-festa-in-valle.webp" alt="" loading="lazy"></span>
     <span class="tile__cap">
       <span class="tile__date">4 Jul 2026</span>
       <span class="tile__venue">Festa in Valle</span>
       <span class="tile__city">Monte Carasso</span>
     </span>
   </button>
-  <button class="tile" type="button" data-gig="2026-02-06-casa-degli-artisti" data-year="2026" aria-haspopup="dialog">
-    <img src="assets/concerti/2026-02-milano-zurigo.webp" alt="" loading="lazy">
+  <button class="tile" type="button" data-gig="2026-04-24-studio-foce" data-year="2026" aria-haspopup="dialog" aria-label="Studio Foce, Lugano, 24 Apr 2026">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2026-04-24-studio-foce.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2026-04-24-studio-foce.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">24 Apr 2026</span>
+      <span class="tile__venue">Studio Foce</span>
+      <span class="tile__city">Lugano</span>
+    </span>
+  </button>
+  <button class="tile" type="button" data-gig="2026-02-06-casa-degli-artisti" data-year="2026" aria-haspopup="dialog" aria-label="Casa degli Artisti, Milan, 6 Feb 2026">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2026-02-milano-zurigo.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2026-02-milano-zurigo.webp" alt="" loading="lazy"></span>
     <span class="tile__cap">
       <span class="tile__date">6 Feb 2026</span>
       <span class="tile__venue">Casa degli Artisti</span>
       <span class="tile__city">Milan</span>
     </span>
   </button>
-  <button class="tile" type="button" data-gig="2025-08-09-boschetto-parco-ciani" data-year="2025" aria-haspopup="dialog">
-    <img src="assets/concerti/2025-08-09-parco-ciani.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">9 Aug 2025</span>
-      <span class="tile__venue">Boschetto Parco Ciani</span>
-      <span class="tile__city">Lugano · Zuei Domingo album release</span>
-    </span>
-  </button>
-  <button class="tile" type="button" data-gig="2025-04-25-festa-della-birra" data-year="2025" aria-haspopup="dialog">
-    <img src="assets/concerti/2025-tour-primavera.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">25 Apr 2025</span>
-      <span class="tile__venue">Festa della Birra</span>
-      <span class="tile__city">Giubiasco</span>
-    </span>
-  </button>
-  <button class="tile" type="button" data-gig="2024-08-15-teatro-paravento" data-year="2024" aria-haspopup="dialog">
-    <img src="assets/concerti/2024-08-15-teatro-paravento.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">15 Aug 2024</span>
-      <span class="tile__venue">Teatro Paravento</span>
-      <span class="tile__city">Locarno · 77th Locarno Film Festival</span>
-    </span>
-  </button>
-  <button class="tile" type="button" data-gig="2024-07-13-cassinelli" data-year="2024" aria-haspopup="dialog">
-    <img src="assets/concerti/2024-07-13-open-cassiner.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">13 Jul 2024</span>
-      <span class="tile__venue">Cassinelli</span>
-      <span class="tile__city">Vezio, Alto Malcantone · Open Cassiner</span>
-    </span>
-  </button>
-  <button class="tile" type="button" data-gig="2024-05-25-lido-di-maroggia" data-year="2024" aria-haspopup="dialog">
-    <img src="assets/concerti/2024-05-25-lido-maroggia.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">25 May 2024</span>
-      <span class="tile__venue">Lido di Maroggia</span>
-      <span class="tile__city">Maroggia</span>
-    </span>
-  </button>
-  <button class="tile" type="button" data-gig="2023-11-09-osteria-vignetta" data-year="2023" aria-haspopup="dialog">
-    <img src="assets/concerti/2023-11-09-osteria-vignetta.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">9 Nov 2023</span>
-      <span class="tile__venue">Osteria Vignetta</span>
-      <span class="tile__city">Mendrisio</span>
-    </span>
-  </button></div><div class="wall__col" data-parallax="-0.08" data-max="120">
-  <button class="tile" type="button" data-gig="2026-05-13-bar-cervo" data-year="2026" aria-haspopup="dialog">
-    <img src="assets/concerti/2026-05-13-bar-cervo.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">13 May 2026</span>
-      <span class="tile__venue">Bar Cervo</span>
-      <span class="tile__city">Bellinzona · Notte Bianca</span>
-    </span>
-  </button>
-  <button class="tile" type="button" data-gig="2025-09-07-casa-azul" data-year="2025" aria-haspopup="dialog">
-    <img src="assets/concerti/2025-09-07-casa-azul.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">7 Sep 2025</span>
-      <span class="tile__venue">Casa Azul</span>
-      <span class="tile__city">Gordola · Solidaricasa</span>
-    </span>
-  </button>
-  <button class="tile" type="button" data-gig="2025-08-02-la-soleggiata" data-year="2025" aria-haspopup="dialog">
-    <img src="assets/concerti/2025-08-02-la-soleggiata.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">2 Aug 2025</span>
-      <span class="tile__venue">La Soleggiata</span>
-      <span class="tile__city">San Martino, Mendrisio</span>
-    </span>
-  </button>
-  <button class="tile" type="button" data-gig="2025-02-14-studio-foce" data-year="2025" aria-haspopup="dialog">
-    <img src="assets/concerti/2025-02-14-studio-foce.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">14 Feb 2025</span>
-      <span class="tile__venue">Studio Foce</span>
-      <span class="tile__city">Lugano · Fogo de São Valentim, RANDOM series</span>
-    </span>
-  </button>
-  <button class="tile" type="button" data-gig="2024-08-10-lido-di-maroggia" data-year="2024" aria-haspopup="dialog">
-    <img src="assets/concerti/2024-08-10-lido-maroggia.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">10 Aug 2024</span>
-      <span class="tile__venue">Lido di Maroggia</span>
-      <span class="tile__city">Maroggia · Official after party</span>
-    </span>
-  </button>
-  <button class="tile" type="button" data-gig="2024-07-06-festa-in-valle" data-year="2024" aria-haspopup="dialog">
-    <img src="assets/concerti/2024-07-06-festa-in-valle.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">6 Jul 2024</span>
-      <span class="tile__venue">Festa in Valle</span>
-      <span class="tile__city">Monte Carasso · Festa in Valle, feat. Rango</span>
-    </span>
-  </button>
-  <button class="tile" type="button" data-gig="2024-05-03-velo-cafe" data-year="2024" aria-haspopup="dialog">
-    <img src="assets/concerti/2024-05-03-velo-cafe.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">3 May 2024</span>
-      <span class="tile__venue">Velo Café</span>
-      <span class="tile__city">Giubiasco</span>
-    </span>
-  </button>
-  <button class="tile" type="button" data-gig="2023-10-31-la-buttiga-beer-room" data-year="2023" aria-haspopup="dialog">
-    <img src="assets/concerti/2023-10-31-la-buttiga.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">31 Oct 2023</span>
-      <span class="tile__venue">La Buttiga Beer Room</span>
-      <span class="tile__city">Milan · Halloween</span>
-    </span>
-  </button></div><div class="wall__col" data-parallax="-0.03" data-max="120">
-  <button class="tile" type="button" data-gig="2026-04-24-studio-foce" data-year="2026" aria-haspopup="dialog">
-    <img src="assets/concerti/2026-04-24-studio-foce.webp" alt="" loading="lazy">
-    <span class="tile__cap">
-      <span class="tile__date">24 Apr 2026</span>
-      <span class="tile__venue">Studio Foce</span>
-      <span class="tile__city">Lugano · Equilibrio Tour with Easy Sunset</span>
-    </span>
-  </button>
-  <button class="tile" type="button" data-gig="2025-09-04-bar-viale" data-year="2025" aria-haspopup="dialog">
-    <img src="assets/concerti/2025-09-04-bar-viale.webp" alt="" loading="lazy">
+  <button class="tile" type="button" data-gig="2025-09-04-bar-viale" data-year="2025" aria-haspopup="dialog" aria-label="Bar Viale, Bellinzona, 4 Sep 2025">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2025-09-04-bar-viale.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2025-09-04-bar-viale.webp" alt="" loading="lazy"></span>
     <span class="tile__cap">
       <span class="tile__date">4 Sep 2025</span>
       <span class="tile__venue">Bar Viale</span>
-      <span class="tile__city">Bellinzona · Feat. Rango</span>
+      <span class="tile__city">Bellinzona</span>
     </span>
   </button>
-  <button class="tile tile--text" type="button" data-gig="2025-05-30-jam-q-k" data-year="2025" aria-haspopup="dialog">
-    <span class="tile__big" aria-hidden="true">30.05</span>
+  <button class="tile" type="button" data-gig="2025-08-09-boschetto-parco-ciani" data-year="2025" aria-haspopup="dialog" aria-label="Boschetto Parco Ciani, Lugano, 9 Aug 2025">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2025-08-09-parco-ciani.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2025-08-09-parco-ciani.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">9 Aug 2025</span>
+      <span class="tile__venue">Boschetto Parco Ciani</span>
+      <span class="tile__city">Lugano</span>
+    </span>
+  </button>
+  <button class="tile" type="button" data-gig="2025-05-30-jam-q-k" data-year="2025" aria-haspopup="dialog" aria-label="JAM Q!K! Special, Milan, 30 May 2025">
+    <span class="tile__frame"><span class="tile__big" aria-hidden="true">30.05<small>2025</small></span></span>
     <span class="tile__cap">
       <span class="tile__date">30 May 2025</span>
       <span class="tile__venue">JAM Q!K! Special</span>
       <span class="tile__city">Milan</span>
     </span>
   </button>
-  <button class="tile" type="button" data-gig="2024-12-20-bar-cervo" data-year="2024" aria-haspopup="dialog">
-    <img src="assets/concerti/2024-12-20-bar-cervo.webp" alt="" loading="lazy">
+  <button class="tile" type="button" data-gig="2025-04-25-festa-della-birra" data-year="2025" aria-haspopup="dialog" aria-label="Festa della Birra, Giubiasco, 25 Apr 2025">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2025-tour-primavera.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2025-tour-primavera.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">25 Apr 2025</span>
+      <span class="tile__venue">Festa della Birra</span>
+      <span class="tile__city">Giubiasco</span>
+    </span>
+  </button>
+  <button class="tile" type="button" data-gig="2024-12-20-bar-cervo" data-year="2024" aria-haspopup="dialog" aria-label="Bar Cervo, Bellinzona, 20 Dec 2024">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2024-12-20-bar-cervo.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2024-12-20-bar-cervo.webp" alt="" loading="lazy"></span>
     <span class="tile__cap">
       <span class="tile__date">20 Dec 2024</span>
       <span class="tile__venue">Bar Cervo</span>
       <span class="tile__city">Bellinzona</span>
     </span>
   </button>
-  <button class="tile" type="button" data-gig="2024-08-09-rotonda-by-la-mobiliare" data-year="2024" aria-haspopup="dialog">
-    <img src="assets/concerti/2024-08-09-rotonda.webp" alt="" loading="lazy">
+  <button class="tile" type="button" data-gig="2024-08-15-teatro-paravento" data-year="2024" aria-haspopup="dialog" aria-label="Teatro Paravento, Locarno, 15 Aug 2024">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2024-08-15-teatro-paravento.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2024-08-15-teatro-paravento.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">15 Aug 2024</span>
+      <span class="tile__venue">Teatro Paravento</span>
+      <span class="tile__city">Locarno</span>
+    </span>
+  </button>
+  <button class="tile" type="button" data-gig="2024-08-09-rotonda-by-la-mobiliare" data-year="2024" aria-haspopup="dialog" aria-label="Rotonda by la Mobiliare, Locarno, 9 Aug 2024">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2024-08-09-rotonda.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2024-08-09-rotonda.webp" alt="" loading="lazy"></span>
     <span class="tile__cap">
       <span class="tile__date">9 Aug 2024</span>
       <span class="tile__venue">Rotonda by la Mobiliare</span>
-      <span class="tile__city">Locarno · Locarno Film Festival, opening for Bastian Baker</span>
+      <span class="tile__city">Locarno</span>
     </span>
   </button>
-  <button class="tile" type="button" data-gig="2024-06-07-piazza-governo" data-year="2024" aria-haspopup="dialog">
-    <img src="assets/concerti/2024-06-07-territori.webp" alt="" loading="lazy">
+  <button class="tile" type="button" data-gig="2024-07-13-cassinelli" data-year="2024" aria-haspopup="dialog" aria-label="Cassinelli, Vezio, Alto Malcantone, 13 Jul 2024">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2024-07-13-open-cassiner.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2024-07-13-open-cassiner.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">13 Jul 2024</span>
+      <span class="tile__venue">Cassinelli</span>
+      <span class="tile__city">Vezio, Alto Malcantone</span>
+    </span>
+  </button>
+  <button class="tile" type="button" data-gig="2024-06-07-piazza-governo" data-year="2024" aria-haspopup="dialog" aria-label="Piazza Governo, Bellinzona, 7 Jun 2024">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2024-06-07-territori.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2024-06-07-territori.webp" alt="" loading="lazy"></span>
     <span class="tile__cap">
       <span class="tile__date">7 Jun 2024</span>
       <span class="tile__venue">Piazza Governo</span>
-      <span class="tile__city">Bellinzona · Territori Festival</span>
+      <span class="tile__city">Bellinzona</span>
     </span>
   </button>
-  <button class="tile" type="button" data-gig="2024-02-03-teatro-di-banco" data-year="2024" aria-haspopup="dialog">
-    <img src="assets/concerti/2024-02-03-teatro-di-banco.webp" alt="" loading="lazy">
+  <button class="tile" type="button" data-gig="2024-05-25-lido-di-maroggia" data-year="2024" aria-haspopup="dialog" aria-label="Lido di Maroggia, Maroggia, 25 May 2024">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2024-05-25-lido-maroggia.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2024-05-25-lido-maroggia.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">25 May 2024</span>
+      <span class="tile__venue">Lido di Maroggia</span>
+      <span class="tile__city">Maroggia</span>
+    </span>
+  </button>
+  <button class="tile" type="button" data-gig="2024-02-03-teatro-di-banco" data-year="2024" aria-haspopup="dialog" aria-label="Teatro di Banco, Bedigliora, 3 Feb 2024">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2024-02-03-teatro-di-banco.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2024-02-03-teatro-di-banco.webp" alt="" loading="lazy"></span>
     <span class="tile__cap">
       <span class="tile__date">3 Feb 2024</span>
       <span class="tile__venue">Teatro di Banco</span>
       <span class="tile__city">Bedigliora</span>
     </span>
   </button>
-  <button class="tile tile--text" type="button" data-gig="2023-09-02-alpe-di-pazz" data-year="2023" aria-haspopup="dialog">
-    <span class="tile__big" aria-hidden="true">02.09</span>
+  <button class="tile" type="button" data-gig="2023-11-09-osteria-vignetta" data-year="2023" aria-haspopup="dialog" aria-label="Osteria Vignetta, Mendrisio, 9 Nov 2023">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2023-11-09-osteria-vignetta.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2023-11-09-osteria-vignetta.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">9 Nov 2023</span>
+      <span class="tile__venue">Osteria Vignetta</span>
+      <span class="tile__city">Mendrisio</span>
+    </span>
+  </button>
+  <button class="tile" type="button" data-gig="2023-09-02-alpe-di-pazz" data-year="2023" aria-haspopup="dialog" aria-label="Alpe di Pazz, Malcantone, 2 Sep 2023">
+    <span class="tile__frame"><span class="tile__big" aria-hidden="true">02.09<small>2023</small></span></span>
     <span class="tile__cap">
       <span class="tile__date">2 Sep 2023</span>
       <span class="tile__venue">Alpe di Pazz</span>
-      <span class="tile__city">Malcantone · The first show</span>
+      <span class="tile__city">Malcantone</span>
     </span>
-  </button></div><div class="wall__col" data-parallax="-0.12" data-max="120">
-  <button class="tile" type="button" data-gig="2026-02-20-gotthard-bar" data-year="2026" aria-haspopup="dialog">
-    <img src="assets/concerti/2026-02-milano-zurigo.webp" alt="" loading="lazy">
+  </button></div><div class="ribbon__row" data-track="-1">
+  <button class="tile" type="button" data-gig="2026-05-13-bar-cervo" data-year="2026" aria-haspopup="dialog" aria-label="Bar Cervo, Bellinzona, 13 May 2026">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2026-05-13-bar-cervo.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2026-05-13-bar-cervo.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">13 May 2026</span>
+      <span class="tile__venue">Bar Cervo</span>
+      <span class="tile__city">Bellinzona</span>
+    </span>
+  </button>
+  <button class="tile" type="button" data-gig="2026-02-20-gotthard-bar" data-year="2026" aria-haspopup="dialog" aria-label="Gotthard Bar, Zurich, 20 Feb 2026">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2026-02-milano-zurigo.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2026-02-milano-zurigo.webp" alt="" loading="lazy"></span>
     <span class="tile__cap">
       <span class="tile__date">20 Feb 2026</span>
       <span class="tile__venue">Gotthard Bar</span>
       <span class="tile__city">Zurich</span>
     </span>
   </button>
-  <button class="tile tile--text" type="button" data-gig="2025-08-23-festival-di-narrazione" data-year="2025" aria-haspopup="dialog">
-    <span class="tile__big" aria-hidden="true">23.08</span>
+  <button class="tile" type="button" data-gig="2025-09-07-casa-azul" data-year="2025" aria-haspopup="dialog" aria-label="Casa Azul, Gordola, 7 Sep 2025">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2025-09-07-casa-azul.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2025-09-07-casa-azul.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">7 Sep 2025</span>
+      <span class="tile__venue">Casa Azul</span>
+      <span class="tile__city">Gordola</span>
+    </span>
+  </button>
+  <button class="tile" type="button" data-gig="2025-08-23-festival-di-narrazione" data-year="2025" aria-haspopup="dialog" aria-label="International Storytelling Festival, Arzo, 23 Aug 2025">
+    <span class="tile__frame"><span class="tile__big" aria-hidden="true">23.08<small>2025</small></span></span>
     <span class="tile__cap">
       <span class="tile__date">23 Aug 2025</span>
       <span class="tile__venue">International Storytelling Festival</span>
-      <span class="tile__city">Arzo · Feat. Rango</span>
+      <span class="tile__city">Arzo</span>
     </span>
   </button>
-  <button class="tile tile--text" type="button" data-gig="2025-05-01-bar-viale" data-year="2025" aria-haspopup="dialog">
-    <span class="tile__big" aria-hidden="true">01.05</span>
+  <button class="tile" type="button" data-gig="2025-08-02-la-soleggiata" data-year="2025" aria-haspopup="dialog" aria-label="La Soleggiata, San Martino, Mendrisio, 2 Aug 2025">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2025-08-02-la-soleggiata.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2025-08-02-la-soleggiata.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">2 Aug 2025</span>
+      <span class="tile__venue">La Soleggiata</span>
+      <span class="tile__city">San Martino, Mendrisio</span>
+    </span>
+  </button>
+  <button class="tile" type="button" data-gig="2025-05-01-bar-viale" data-year="2025" aria-haspopup="dialog" aria-label="Bar Viale, Bellinzona, 1 May 2025">
+    <span class="tile__frame"><span class="tile__big" aria-hidden="true">01.05<small>2025</small></span></span>
     <span class="tile__cap">
       <span class="tile__date">1 May 2025</span>
       <span class="tile__venue">Bar Viale</span>
-      <span class="tile__city">Bellinzona · Feat. Rango</span>
+      <span class="tile__city">Bellinzona</span>
     </span>
   </button>
-  <button class="tile" type="button" data-gig="2024-09-27-piazza-della-valle" data-year="2024" aria-haspopup="dialog">
-    <img src="assets/concerti/2024-09-27-sagra-uva.webp" alt="" loading="lazy">
+  <button class="tile" type="button" data-gig="2025-02-14-studio-foce" data-year="2025" aria-haspopup="dialog" aria-label="Studio Foce, Lugano, 14 Feb 2025">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2025-02-14-studio-foce.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2025-02-14-studio-foce.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">14 Feb 2025</span>
+      <span class="tile__venue">Studio Foce</span>
+      <span class="tile__city">Lugano</span>
+    </span>
+  </button>
+  <button class="tile" type="button" data-gig="2024-09-27-piazza-della-valle" data-year="2024" aria-haspopup="dialog" aria-label="Piazza della Valle, Mendrisio, 27 Sep 2024">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2024-09-27-sagra-uva.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2024-09-27-sagra-uva.webp" alt="" loading="lazy"></span>
     <span class="tile__cap">
       <span class="tile__date">27 Sep 2024</span>
       <span class="tile__venue">Piazza della Valle</span>
-      <span class="tile__city">Mendrisio · Sagra dell&#39;Uva</span>
+      <span class="tile__city">Mendrisio</span>
     </span>
   </button>
-  <button class="tile" type="button" data-gig="2024-07-15-punta-foce" data-year="2024" aria-haspopup="dialog">
-    <img src="assets/concerti/2024-07-15-longlake.webp" alt="" loading="lazy">
+  <button class="tile" type="button" data-gig="2024-08-10-lido-di-maroggia" data-year="2024" aria-haspopup="dialog" aria-label="Lido di Maroggia, Maroggia, 10 Aug 2024">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2024-08-10-lido-maroggia.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2024-08-10-lido-maroggia.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">10 Aug 2024</span>
+      <span class="tile__venue">Lido di Maroggia</span>
+      <span class="tile__city">Maroggia</span>
+    </span>
+  </button>
+  <button class="tile" type="button" data-gig="2024-07-15-punta-foce" data-year="2024" aria-haspopup="dialog" aria-label="Punta Foce, Lugano, 15 Jul 2024">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2024-07-15-longlake.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2024-07-15-longlake.webp" alt="" loading="lazy"></span>
     <span class="tile__cap">
       <span class="tile__date">15 Jul 2024</span>
       <span class="tile__venue">Punta Foce</span>
-      <span class="tile__city">Lugano · Longlake Festival</span>
+      <span class="tile__city">Lugano</span>
     </span>
   </button>
-  <button class="tile" type="button" data-gig="2024-06-05-bora-da-besa" data-year="2024" aria-haspopup="dialog">
-    <img src="assets/concerti/2024-06-05-bora-da-besa.webp" alt="" loading="lazy">
+  <button class="tile" type="button" data-gig="2024-07-06-festa-in-valle" data-year="2024" aria-haspopup="dialog" aria-label="Festa in Valle, Monte Carasso, 6 Jul 2024">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2024-07-06-festa-in-valle.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2024-07-06-festa-in-valle.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">6 Jul 2024</span>
+      <span class="tile__venue">Festa in Valle</span>
+      <span class="tile__city">Monte Carasso</span>
+    </span>
+  </button>
+  <button class="tile" type="button" data-gig="2024-06-05-bora-da-besa" data-year="2024" aria-haspopup="dialog" aria-label="Bora da Besa, Gentilino, 5 Jun 2024">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2024-06-05-bora-da-besa.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2024-06-05-bora-da-besa.webp" alt="" loading="lazy"></span>
     <span class="tile__cap">
       <span class="tile__date">5 Jun 2024</span>
       <span class="tile__venue">Bora da Besa</span>
       <span class="tile__city">Gentilino</span>
     </span>
   </button>
-  <button class="tile" type="button" data-gig="2023-12-09-studio-foce" data-year="2023" aria-haspopup="dialog">
-    <img src="assets/concerti/2023-12-09-studio-foce.webp" alt="" loading="lazy">
+  <button class="tile" type="button" data-gig="2024-05-03-velo-cafe" data-year="2024" aria-haspopup="dialog" aria-label="Velo Café, Giubiasco, 3 May 2024">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2024-05-03-velo-cafe.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2024-05-03-velo-cafe.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">3 May 2024</span>
+      <span class="tile__venue">Velo Café</span>
+      <span class="tile__city">Giubiasco</span>
+    </span>
+  </button>
+  <button class="tile" type="button" data-gig="2023-12-09-studio-foce" data-year="2023" aria-haspopup="dialog" aria-label="Studio Foce, Lugano, 9 Dec 2023">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2023-12-09-studio-foce.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2023-12-09-studio-foce.webp" alt="" loading="lazy"></span>
     <span class="tile__cap">
       <span class="tile__date">9 Dec 2023</span>
       <span class="tile__venue">Studio Foce</span>
       <span class="tile__city">Lugano</span>
     </span>
+  </button>
+  <button class="tile" type="button" data-gig="2023-10-31-la-buttiga-beer-room" data-year="2023" aria-haspopup="dialog" aria-label="La Buttiga Beer Room, Milan, 31 Oct 2023">
+    <span class="tile__frame"><img class="tile__bg" src="assets/concerti/2023-10-31-la-buttiga.webp" alt="" loading="lazy" aria-hidden="true"><img class="tile__img" src="assets/concerti/2023-10-31-la-buttiga.webp" alt="" loading="lazy"></span>
+    <span class="tile__cap">
+      <span class="tile__date">31 Oct 2023</span>
+      <span class="tile__venue">La Buttiga Beer Room</span>
+      <span class="tile__city">Milan</span>
+    </span>
   </button></div></div>
+        </div>
       </div>
 
       <dialog class="gig" id="gig" aria-labelledby="gig-title">
@@ -686,6 +697,7 @@
     <section class="echo" aria-label="toda sexta é dia de reggae" lang="pt-BR">
       <div class="echo__media" data-parallax="0.24">
         <img src="assets/img/live-rotonda-folla.webp" alt="The Rotonda stage in Locarno seen from behind, with the crowd" loading="lazy">
+        <div class="bgvideo" data-yt="9tYzazxHS6Q" data-start="0"></div>
       </div>
       <div class="echo__text">
         <p class="echo__line">
@@ -701,7 +713,7 @@
     <section class="reel" id="reel" aria-labelledby="reel-title" data-hscroll>
       <div class="reel__sticky">
         <h2 id="reel-title" class="reel__title">on stage</h2>
-        <div class="reel__track" tabindex="0" aria-label="Live photos">
+        <div class="reel__track" data-track="1" tabindex="0" aria-label="Live photos">
           <figure class="reel__wide"><img src="assets/img/live-rotonda-palco.webp" alt="The trio on stage at the Rotonda by la Mobiliare, Locarno" loading="lazy" data-parallax-x="0.08"><figcaption>Rotonda by la Mobiliare, Locarno Film Festival</figcaption></figure>
           <figure class=""><img src="assets/img/live-dom-lampa-rosso.webp" alt="Dom Lampa singing under red lights" loading="lazy" data-parallax-x="0.08"><figcaption>Dom Lampa</figcaption></figure>
           <figure class=""><img src="assets/img/live-rotonda-batteria.webp" alt="Daniele Bagutti on drums" loading="lazy" data-parallax-x="0.08"><figcaption>Rotonda, Locarno</figcaption></figure>
@@ -769,6 +781,7 @@
     <section class="echo" aria-label="bring the sound system">
       <div class="echo__media" data-parallax="0.24">
         <img src="assets/img/live-rotonda-palco.webp" alt="The trio on the Rotonda stage with the band name on the big screen" loading="lazy">
+        <div class="bgvideo" data-yt="-TxM3tq_jCI" data-start="90"></div>
       </div>
       <div class="echo__text">
         <p class="echo__line">
@@ -782,10 +795,13 @@
 
     <!-- BOOKING -->
     <section class="booking" id="booking" aria-labelledby="booking-title">
+      <div class="booking__bg" aria-hidden="true">
+        <div class="bgvideo" data-yt="9tYzazxHS6Q" data-start="20"></div>
+      </div>
       <div class="wrap">
         <h2 id="booking-title" class="display">booking</h2>
         <p class="booking__lead">Festivals, clubs, private events. Switzerland, Italy and beyond. We answer in English, Italiano and Português.</p>
-        <a class="booking__mail" href="mailto:lampasextafeira@gmail.com?subject=Booking%20Lampa%20Sexta%20Feira">lampasextafeira@gmail.com</a>
+        <a class="booking__mail" href="mailto:dom.lampa.music@gmail.com?subject=Booking%20Lampa%20Sexta%20Feira">dom.lampa.music@gmail.com</a>
         <div class="booking__actions">
           <a class="btn btn--solid btn--wa" href="https://wa.me/41774946534?text=Hi%20Lampa%20Sexta%20Feira!%20I%27d%20like%20to%20book%20the%20band.%20Date%3A%20%20%20Venue%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Message us on WhatsApp</a>
           <a class="btn" href="tel:+41774946534">+41 77 494 65 34</a>
@@ -814,7 +830,7 @@
           </details>
           <details class="faq__item">
             <summary>How can I book Lampa Sexta Feira?</summary>
-            <p>Write to lampasextafeira@gmail.com or send a WhatsApp message to +41 77 494 65 34 with the date and the venue. The band plays festivals, clubs and private events, and answers in English, Italian and Portuguese. The press kit has photos, bio and technical rider.</p>
+            <p>Write to dom.lampa.music@gmail.com or send a WhatsApp message to +41 77 494 65 34 with the date and the venue. The band plays festivals, clubs and private events, and answers in English, Italian and Portuguese. The press kit has photos, bio and technical rider.</p>
           </details>
           <details class="faq__item">
             <summary>Where can I listen to their album?</summary>
@@ -835,10 +851,11 @@
       <p lang="pt-BR">Lampa Sexta Feira é um trio de reggae brasileiro baseado em Lugano, na Suíça, liderado pelo cantor paulistano Dom Lampa: reggae, samba, forró, raggamuffin e jungle ao vivo na Suíça e na Itália.</p>
       <p lang="it">Lampa Sexta Feira è un trio di reggae brasiliano con base a Lugano, in Ticino, guidato dal cantante di São Paulo Dom Lampa: reggae, samba, forró, raggamuffin e jungle dal vivo in Svizzera e in Italia. Booking per festival, club ed eventi privati.</p>
     </div>
-    <p class="foot__contact"><a href="mailto:lampasextafeira@gmail.com">lampasextafeira@gmail.com</a><br><a href="tel:+41774946534">+41 77 494 65 34</a><br>Lugano, Ticino, Switzerland</p>
+    <p class="foot__contact"><a href="mailto:dom.lampa.music@gmail.com">dom.lampa.music@gmail.com</a><br><a href="tel:+41774946534">+41 77 494 65 34</a><br>Lugano, Ticino, Switzerland</p>
   </footer>
 
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/parallax.js"></script>
+  <script type="module" src="js/bgvideo.js"></script>
 </body>
 </html>
