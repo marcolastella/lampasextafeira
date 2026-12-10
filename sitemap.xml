@@ -5,9 +5,14 @@
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://lampasextafeira.com/assets/img/hero-dom-lampa-point.webp</image:loc></image:image>
     <image:image><image:loc>https://lampasextafeira.com/assets/og.jpg</image:loc></image:image>
     <image:image><image:loc>https://lampasextafeira.com/assets/img/zuei-domingo-cover.webp</image:loc></image:image>
-    <image:image><image:loc>https://lampasextafeira.com/assets/img/hero-dom-lampa-point.webp</image:loc></image:image>
+    <image:image><image:loc>https://lampasextafeira.com/assets/img/live-rotonda-palco.webp</image:loc></image:image>
+    <image:image><image:loc>https://lampasextafeira.com/assets/img/trio-dom-lampa.webp</image:loc></image:image>
+    <image:image><image:loc>https://lampasextafeira.com/assets/img/trio-marco-lastella.webp</image:loc></image:image>
+    <image:image><image:loc>https://lampasextafeira.com/assets/img/trio-daniele-bagutti.webp</image:loc></image:image>
+    <image:image><image:loc>https://lampasextafeira.com/assets/logo.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://lampasextafeira.com/llms.txt</loc>

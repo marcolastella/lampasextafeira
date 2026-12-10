@@ -1,0 +1,13 @@
+{
+  "name": "Lampa Sexta Feira",
+  "short_name": "Lampa Sexta Feira",
+  "description": "Brazilian reggae band from Lugano, Switzerland.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#050302",
+  "theme_color": "#050302",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
