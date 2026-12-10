@@ -82,6 +82,43 @@ export function featureHTML(c, { photoBase = '' } = {}) {
   </article>`;
 }
 
+/** "Tonight", "Tomorrow", "In 9 days": how far away a show is. */
+export function countdown(iso) {
+  const days = Math.round((parseDate(iso) - parseDate(todayISO())) / 864e5);
+  if (days <= 0) return 'Tonight';
+  if (days === 1) return 'Tomorrow';
+  if (days < 21) return `In ${days} days`;
+  if (days < 60) return `In ${Math.round(days / 7)} weeks`;
+  return `In ${Math.round(days / 30)} months`;
+}
+
+/** The next show, as the hero of the Live section: the date glows over a warm halo. */
+export function nextHTML(c, { photoBase = '' } = {}) {
+  const p = dateParts(c.data);
+  const src = c.foto ? esc(c.foto.startsWith('data:') ? c.foto : photoBase + c.foto) : '';
+  return `
+  <article class="next${c.stato === 'annullato' ? ' is-cancelled' : ''}">
+    ${src ? `<div class="next__bg" aria-hidden="true"><img src="${src}" alt=""></div>` : ''}
+    <div class="next__glow" aria-hidden="true"></div>
+    <div class="next__inner">
+      <div class="next__when">
+        <p class="next__label"><span class="next__pulse" aria-hidden="true"></span>Next show · ${countdown(c.data)}</p>
+        <p class="next__date"><time datetime="${c.data}${c.ora ? 'T' + esc(c.ora) : ''}"><span class="next__day">${p.num}</span><span class="next__month">${p.month}</span></time></p>
+        <p class="next__weekday">${weekday(p)} ${p.year}${c.ora ? ` · Doors ${esc(c.ora)}` : ''}</p>
+      </div>
+      <div class="next__info">
+        <h3 class="next__venue">${esc(c.luogo)}${statusBadge(c)}</h3>
+        <p class="next__city">${esc(c.citta)}</p>
+        ${title(c) ? `<p class="next__title">${esc(title(c))}</p>` : ''}
+        ${[c.prezzo && esc(c.prezzo), c.indirizzo && esc(c.indirizzo)].filter(Boolean).length ? `<p class="next__meta">${[c.prezzo && esc(c.prezzo), c.indirizzo && esc(c.indirizzo)].filter(Boolean).join(' · ')}</p>` : ''}
+        ${c.descrizione ? `<p class="next__desc">${esc(c.descrizione).replace(/\n/g, '<br>')}</p>` : ''}
+        <div class="next__actions">${actions(c, { upcoming: true })}</div>
+      </div>
+      ${src ? `<img class="next__poster" src="${src}" alt="Poster: Lampa Sexta Feira at ${esc(c.luogo)}, ${esc(c.citta)}">` : ''}
+    </div>
+  </article>`;
+}
+
 /** Past show: a poster on the ribbon. Every frame has the same shape; the poster sits whole
  *  inside it, over a blurred copy of itself, so nothing is cropped and nothing leaves a gap. */
 export function tileHTML(c) {

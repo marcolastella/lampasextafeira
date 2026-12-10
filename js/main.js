@@ -1,4 +1,4 @@
-import { esc, splitConcerti, featureHTML, tileHTML, detailHTML, dateParts, weekday, icsFor } from './concerti.js';
+import { esc, splitConcerti, featureHTML, nextHTML, tileHTML, detailHTML, dateParts, weekday, icsFor } from './concerti.js';
 
 const $ = id => document.getElementById(id);
 const refreshParallax = () => dispatchEvent(new Event('parallax:refresh'));
@@ -33,7 +33,9 @@ async function loadShows() {
 
 function renderUpcoming(upcoming) {
   if (!upcoming.length) return;
-  $('upcoming').innerHTML = `<h3 class="sub">next shows</h3>${upcoming.map(c => featureHTML(c)).join('')}`;
+  const [first, ...more] = upcoming;
+  $('upcoming').innerHTML = nextHTML(first)
+    + (more.length ? `<h3 class="sub upcoming__more">More dates</h3>${more.map(c => featureHTML(c)).join('')}` : '');
   const next = upcoming.find(c => c.stato !== 'annullato');
   if (next) {
     const p = dateParts(next.data);

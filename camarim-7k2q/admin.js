@@ -1,4 +1,4 @@
-import { esc, splitConcerti, featureHTML, shortDate } from '../js/concerti.js';
+import { esc, splitConcerti, nextHTML, shortDate } from '../js/concerti.js';
 
 // Repository dove vive il sito. Il sito si aggiorna da solo ad ogni salvataggio (GitHub Pages).
 const REPO = { owner: 'marcolastella', name: 'lampasextafeira', branch: 'main' };
@@ -138,7 +138,7 @@ function currentPhoto() {
 function renderPreview() {
   const v = formValues();
   const c = { id: 'anteprima', ...v, data: v.data || new Date().toISOString().slice(0, 10), luogo: v.luogo || 'Nome del locale', citta: v.citta || 'Città', foto: currentPhoto() };
-  $('preview').innerHTML = featureHTML(c);
+  $('preview').innerHTML = nextHTML(c);
   const img = $('photo-preview');
   img.src = currentPhoto();
   img.hidden = !img.src || !currentPhoto();
