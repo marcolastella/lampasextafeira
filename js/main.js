@@ -1,21 +1,21 @@
-import { esc, splitConcerti, showHTML, bindShows, dateParts, icsFor, jsonLd } from './concerti.js';
+import { esc, splitConcerti, featureHTML, tileHTML, detailHTML, dateParts, weekday, icsFor } from './concerti.js';
 
 const $ = id => document.getElementById(id);
+const refreshParallax = () => dispatchEvent(new Event('parallax:refresh'));
 
-/* ---------- logo dell'hero: inline per animare i livelli di colore ---------- */
+/* ---------- hero logo: inlined so its colour layers can animate ---------- */
 async function liveLogo() {
   const box = $('hero-logo');
   try {
-    const svg = await (await fetch('assets/logo.svg')).text();
-    box.innerHTML = svg;
-    const el = box.querySelector('svg');
-    el.setAttribute('aria-hidden', 'true');
-    el.removeAttribute('role');
+    box.innerHTML = await (await fetch('assets/logo.svg')).text();
+    const svg = box.querySelector('svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.removeAttribute('role');
     requestAnimationFrame(() => box.classList.add('is-live'));
-  } catch { /* resta l'immagine */ }
+  } catch { /* the <img> stays */ }
 }
 
-/* ---------- barra in alto: diventa piena dopo l'hero ---------- */
+/* ---------- top bar turns solid after the hero ---------- */
 function topBar() {
   const bar = $('top-bar');
   const onScroll = () => bar.classList.toggle('is-solid', scrollY > innerHeight * 0.6);
@@ -23,36 +23,79 @@ function topBar() {
   onScroll();
 }
 
-/* ---------- concerti ---------- */
-async function loadConcerti() {
-  // Il parametro evita la cache: i nuovi concerti compaiono appena GitHub Pages ha pubblicato.
+/* ---------- shows ---------- */
+async function loadShows() {
+  // The query string skips the cache, so new shows appear as soon as GitHub Pages has published them.
   const res = await fetch(`data/concerti.json?v=${Date.now()}`);
-  if (!res.ok) throw new Error('concerti.json non trovato');
+  if (!res.ok) throw new Error('concerti.json not found');
   return res.json();
 }
 
 function renderUpcoming(upcoming) {
   if (!upcoming.length) return;
-  $('upcoming').innerHTML = `<ul class="shows upcoming">${upcoming.map((c, i) => showHTML(c, { open: i === 0 })).join('')}</ul>`;
+  $('upcoming').innerHTML = `<h3 class="sub">next shows</h3>${upcoming.map(c => featureHTML(c)).join('')}`;
   const next = upcoming.find(c => c.stato !== 'annullato');
   if (next) {
     const p = dateParts(next.data);
     const el = $('next-show');
-    el.innerHTML = `Prossimo live: <a href="#live">${p.venerdi ? 'Sexta-feira' : p.giorno} ${p.num} ${p.mese}, ${esc(next.luogo)}, ${esc(next.citta)}</a>`;
+    el.innerHTML = `Next show <a href="#live">${weekday(p)} ${p.num} ${p.month}, ${esc(next.luogo)}, ${esc(next.citta)}</a>`;
     el.hidden = false;
   }
 }
 
-function renderArchive(past) {
-  const perAnno = {};
-  past.forEach(c => (perAnno[c.data.slice(0, 4)] ??= []).push(c));
-  $('archive').innerHTML = Object.keys(perAnno).sort((a, b) => b - a).map(anno => `
-    <div class="year">
-      <h4>${anno}</h4>
-      <ul class="shows">${perAnno[anno].map(c => showHTML(c)).join('')}</ul>
-    </div>`).join('');
-  const prima = past.at(-1)?.data.slice(0, 4);
-  $('live-count').textContent = `${past.length} palchi dal ${prima}, dal Ticino a Milano e Zurigo. Apri una data per vedere locandina e dettagli.`;
+/* The poster wall: columns drift at different speeds as you scroll */
+const SPEEDS = [0, -0.08, -0.03, -0.12];
+let pastShows = [];
+let year = 'all';
+let columns = 0;
+
+function columnCount() {
+  return innerWidth >= 1100 ? 4 : innerWidth >= 720 ? 3 : 2;
+}
+
+function renderWall() {
+  columns = columnCount();
+  const shows = year === 'all' ? pastShows : pastShows.filter(c => c.data.startsWith(year));
+  const cols = Array.from({ length: columns }, () => []);
+  shows.forEach((c, i) => cols[i % columns].push(tileHTML(c)));
+  $('wall').innerHTML = cols.map((col, i) =>
+    `<div class="wall__col" data-parallax="${SPEEDS[i]}" data-max="120">${col.join('')}</div>`).join('');
+  refreshParallax();
+}
+
+function renderYears() {
+  const years = [...new Set(pastShows.map(c => c.data.slice(0, 4)))];
+  $('years').innerHTML = ['all', ...years].map(y =>
+    `<button type="button" class="years__btn" data-year="${y}" aria-pressed="${y === year}">${y === 'all' ? 'All' : y}</button>`).join('');
+  const first = pastShows.at(-1)?.data.slice(0, 4);
+  $('live-count').textContent = `${pastShows.length} shows since ${first}. Tap a poster for the details.`;
+}
+
+function bindWall() {
+  $('years').addEventListener('click', e => {
+    const b = e.target.closest('[data-year]');
+    if (!b) return;
+    year = b.dataset.year;
+    $('years').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderWall();
+  });
+  addEventListener('resize', () => { if (columnCount() !== columns) renderWall(); });
+}
+
+/* ---------- show detail ---------- */
+function bindDialog(list) {
+  const dlg = $('gig');
+  document.addEventListener('click', e => {
+    const tile = e.target.closest('[data-gig]');
+    if (tile) {
+      const c = list.find(x => x.id === tile.dataset.gig);
+      if (!c) return;
+      $('gig-content').innerHTML = detailHTML(c);
+      dlg.showModal();
+      return;
+    }
+    if (e.target.closest('[data-close]') || e.target === dlg) dlg.close();
+  });
 }
 
 function bindIcs(list) {
@@ -70,16 +113,14 @@ function bindIcs(list) {
 
 liveLogo();
 topBar();
-bindShows();
-loadConcerti().then(list => {
+loadShows().then(list => {
   const { upcoming, past } = splitConcerti(list);
+  pastShows = past;
   renderUpcoming(upcoming);
-  renderArchive(past);
+  renderYears();
+  renderWall();
+  bindWall();
+  bindDialog(list);
   bindIcs(list);
-  if (upcoming.length) {
-    const s = document.createElement('script');
-    s.type = 'application/ld+json';
-    s.textContent = JSON.stringify(jsonLd(upcoming));
-    document.head.appendChild(s);
-  }
+  refreshParallax();
 }).catch(err => console.error(err));

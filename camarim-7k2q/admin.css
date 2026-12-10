@@ -53,13 +53,10 @@ input[type=file] { border-style: dashed; padding: .9rem; cursor: pointer; }
 
 .a-preview { position: sticky; top: 1rem; }
 .a-preview__wall { border: 1px solid var(--linea); padding: 0 1.25rem; }
-.a-preview__wall .shows { border-top: 0; }
-.a-preview__wall .show { border-bottom: 0; }
-.a-preview__wall .show__row { grid-template-columns: 5.5rem minmax(0, 1fr) auto; }
-.a-preview__wall .show__city { grid-column: 2; grid-row: 2; margin-top: -.6rem; color: var(--grigio); }
-.a-preview__wall .show__toggle { grid-row: 1 / span 2; grid-column: 3; }
-.a-preview__wall .show__detail { grid-template-columns: 1fr; padding: 0 0 1.5rem; gap: 1rem; }
-.a-preview__wall .show__detail img { max-width: 16rem; }
+.a-preview__wall .gig-card { grid-template-columns: 1fr; border: 0; padding: 1.25rem 0; gap: 1.25rem; }
+.a-preview__wall .gig-card__poster { max-width: 16rem; }
+.a-preview__wall .gig-card__num { font-size: 5rem; }
+.a-preview__wall .gig-card__venue { font-size: 2.2rem; }
 
 .a-toast {
   position: fixed; left: 50%; bottom: 1.5rem; translate: -50% 0; z-index: 150;

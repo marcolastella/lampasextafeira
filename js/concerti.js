@@ -1,7 +1,10 @@
-// Funzioni condivise tra il sito pubblico e il camerino (admin).
+// Shared by the public site, the camarim (admin) and tools/prerender.mjs.
+// Data fields stay in Italian (data, ora, luogo…) because the camarim writes them.
 
-const MESI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
-const GIORNI = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+export const SITE = 'https://lampasextafeira.com/';
 
 export const esc = (s = '') =>
   String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -17,113 +20,139 @@ export function todayISO() {
 }
 
 export function splitConcerti(list) {
-  const oggi = todayISO();
-  const upcoming = list.filter(c => c.data >= oggi).sort((a, b) => a.data.localeCompare(b.data) || (a.ora || '').localeCompare(b.ora || ''));
-  const past = list.filter(c => c.data < oggi).sort((a, b) => b.data.localeCompare(a.data));
+  const today = todayISO();
+  const upcoming = list.filter(c => c.data >= today).sort((a, b) => a.data.localeCompare(b.data) || (a.ora || '').localeCompare(b.ora || ''));
+  const past = list.filter(c => c.data < today).sort((a, b) => b.data.localeCompare(a.data));
   return { upcoming, past };
 }
 
 export function dateParts(iso) {
   const d = parseDate(iso);
-  return { giorno: GIORNI[d.getDay()], num: d.getDate(), mese: MESI[d.getMonth()], anno: d.getFullYear(), venerdi: d.getDay() === 5 };
+  return {
+    day: DAYS[d.getDay()], num: d.getDate(), month: MONTHS[d.getMonth()], monthLong: MONTHS_LONG[d.getMonth()],
+    year: d.getFullYear(), friday: d.getDay() === 5,
+    dd: String(d.getDate()).padStart(2, '0'), mm: String(d.getMonth() + 1).padStart(2, '0')
+  };
 }
 
-export function shortDate(iso) {
-  const p = dateParts(iso);
-  return `${p.num} ${p.mese} ${p.anno}`;
-}
+/** "Sexta-feira" on Fridays: the band's name is the Portuguese for Friday. */
+export const weekday = p => (p.friday ? 'Sexta-feira' : p.day);
+export function shortDate(iso) { const p = dateParts(iso); return `${p.num} ${p.month} ${p.year}`; }
+export function longDate(iso) { const p = dateParts(iso); return `${weekday(p)} ${p.num} ${p.monthLong} ${p.year}`; }
 
-function mapsUrl(c) {
+export function mapsUrl(c) {
   const q = [c.luogo, c.indirizzo, c.citta].filter(Boolean).join(', ');
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
 
-const isTicket = url => /ticket|eventbrite|biglietteria|ticketino|eventfrog|tickets/i.test(url || '');
+const isTicket = url => /ticket|eventbrite|biglietteria|ticketino|eventfrog/i.test(url || '');
+const title = c => (c.titolo && c.titolo !== c.luogo ? c.titolo : '');
+const statusBadge = c => c.stato === 'annullato' ? '<span class="badge badge--red">Cancelled</span>'
+  : c.stato === 'soldout' ? '<span class="badge">Sold out</span>' : '';
 
-/** Una riga in stile "tour dates", che si apre per mostrare locandina e dettagli. */
-export function showHTML(c, { open = false } = {}) {
-  const p = dateParts(c.data);
-  const dd = String(p.num).padStart(2, '0');
-  const mm = String(parseDate(c.data).getMonth() + 1).padStart(2, '0');
-  const badge = c.stato === 'annullato' ? '<span class="badge badge--red">Annullato</span>'
-    : c.stato === 'soldout' ? '<span class="badge">Sold out</span>' : '';
-  const detailId = `d-${esc(c.id)}`;
-  const meta = [c.ora && `Ore ${esc(c.ora)}`, c.prezzo && esc(c.prezzo), c.indirizzo && esc(c.indirizzo)].filter(Boolean).join('. ');
-  const links = [
-    c.biglietti && `<a class="btn btn--solid" href="${esc(c.biglietti)}" target="_blank" rel="noopener">${isTicket(c.biglietti) ? 'Biglietti' : 'Info evento'}</a>`,
-    `<a class="btn" href="${mapsUrl(c)}" target="_blank" rel="noopener">Mappa</a>`,
-    c.data >= todayISO() && `<button class="btn" type="button" data-ics="${esc(c.id)}">Aggiungi al calendario</button>`
+function actions(c, { upcoming }) {
+  return [
+    c.biglietti && `<a class="btn btn--solid" href="${esc(c.biglietti)}" target="_blank" rel="noopener">${isTicket(c.biglietti) ? 'Tickets' : 'Event info'}</a>`,
+    `<a class="btn" href="${mapsUrl(c)}" target="_blank" rel="noopener">Map</a>`,
+    upcoming && `<button class="btn" type="button" data-ics="${esc(c.id)}">Add to calendar</button>`
   ].filter(Boolean).join('');
+}
 
+function meta(c) {
+  return [c.ora && `Doors ${esc(c.ora)}`, c.prezzo && esc(c.prezzo), c.indirizzo && esc(c.indirizzo)].filter(Boolean).join(' · ');
+}
+
+/** Upcoming show: big card with the poster, the date set large, and the buttons. */
+export function featureHTML(c, { photoBase = '' } = {}) {
+  const p = dateParts(c.data);
   return `
-  <li class="show${open ? ' is-open' : ''}${c.stato === 'annullato' ? ' is-cancelled' : ''}">
-    <button class="show__row" type="button" aria-expanded="${open}" aria-controls="${detailId}">
-      <span class="show__date"><time datetime="${c.data}">${dd}.${mm}</time><small>${p.venerdi ? 'Sexta-feira' : p.giorno}</small></span>
-      <span class="show__venue">${esc(c.luogo)}${badge}${c.titolo && c.titolo !== c.luogo ? `<small>${esc(c.titolo)}</small>` : ''}</span>
-      <span class="show__city">${esc(c.citta)}</span>
-      <span class="show__toggle" aria-hidden="true"></span>
-    </button>
-    <div class="show__detail" id="${detailId}"${open ? '' : ' hidden'}>
-      ${c.foto ? `<img src="${esc(c.foto)}" alt="Locandina: ${esc(c.luogo)}, ${esc(c.citta)}" loading="lazy">` : '<span></span>'}
-      <div>
-        ${c.descrizione ? `<p>${esc(c.descrizione).replace(/\n/g, '<br>')}</p>` : ''}
-        ${meta ? `<p class="show__meta">${meta}</p>` : ''}
-        <div class="show__links">${links}</div>
-      </div>
+  <article class="gig-card${c.stato === 'annullato' ? ' is-cancelled' : ''}">
+    <div class="gig-card__poster">${c.foto
+      ? `<img src="${esc(c.foto.startsWith('data:') ? c.foto : photoBase + c.foto)}" alt="Poster: Lampa Sexta Feira at ${esc(c.luogo)}, ${esc(c.citta)}" loading="lazy">`
+      : `<span class="gig-card__noposter" aria-hidden="true">${p.dd}.${p.mm}</span>`}</div>
+    <div class="gig-card__body">
+      <p class="gig-card__date"><time datetime="${c.data}${c.ora ? 'T' + esc(c.ora) : ''}"><span class="gig-card__num">${p.num}</span><span class="gig-card__month">${p.monthLong} ${p.year}</span><span class="gig-card__day">${weekday(p)}</span></time></p>
+      <h3 class="gig-card__venue">${esc(c.luogo)}${statusBadge(c)}</h3>
+      <p class="gig-card__city">${esc(c.citta)}</p>
+      ${title(c) ? `<p class="gig-card__title">${esc(title(c))}</p>` : ''}
+      ${meta(c) ? `<p class="gig-card__meta">${meta(c)}</p>` : ''}
+      ${c.descrizione ? `<p class="gig-card__desc">${esc(c.descrizione).replace(/\n/g, '<br>')}</p>` : ''}
+      <div class="gig-card__actions">${actions(c, { upcoming: true })}</div>
     </div>
-  </li>`;
+  </article>`;
 }
 
-/** Collega l'apertura/chiusura delle righe. */
-export function bindShows(root = document) {
-  root.addEventListener('click', e => {
-    const row = e.target.closest('.show__row');
-    if (!row) return;
-    const li = row.parentElement;
-    const open = !li.classList.contains('is-open');
-    li.classList.toggle('is-open', open);
-    row.setAttribute('aria-expanded', open);
-    li.querySelector('.show__detail').hidden = !open;
-  });
+/** Past show: a poster on the wall. Opens the detail dialog. */
+export function tileHTML(c) {
+  const p = dateParts(c.data);
+  return `
+  <button class="tile${c.foto ? '' : ' tile--text'}" type="button" data-gig="${esc(c.id)}" data-year="${p.year}" aria-haspopup="dialog">
+    ${c.foto ? `<img src="${esc(c.foto)}" alt="" loading="lazy">` : `<span class="tile__big" aria-hidden="true">${p.dd}.${p.mm}</span>`}
+    <span class="tile__cap">
+      <span class="tile__date">${p.num} ${p.month} ${p.year}</span>
+      <span class="tile__venue">${esc(c.luogo)}</span>
+      <span class="tile__city">${esc(c.citta)}${title(c) ? ` · ${esc(title(c))}` : ''}</span>
+    </span>
+  </button>`;
 }
 
-/** File .ics per aggiungere il concerto al calendario. */
+/** Detail of a show, shown in the dialog. */
+export function detailHTML(c) {
+  const upcoming = c.data >= todayISO();
+  return `
+    ${c.foto ? `<img class="gig__poster" src="${esc(c.foto)}" alt="Poster: Lampa Sexta Feira at ${esc(c.luogo)}, ${esc(c.citta)}">` : ''}
+    <div class="gig__body">
+      <p class="gig__date"><time datetime="${c.data}">${longDate(c.data)}</time></p>
+      <h3 class="gig__venue" id="gig-title">${esc(c.luogo)}${statusBadge(c)}</h3>
+      <p class="gig__city">${esc(c.citta)}</p>
+      ${title(c) ? `<p class="gig__title">${esc(title(c))}</p>` : ''}
+      ${meta(c) ? `<p class="gig__meta">${meta(c)}</p>` : ''}
+      ${c.descrizione ? `<p class="gig__desc">${esc(c.descrizione).replace(/\n/g, '<br>')}</p>` : ''}
+      <div class="gig__actions">${actions(c, { upcoming })}</div>
+    </div>`;
+}
+
+/** .ics file to add a show to a calendar. */
 export function icsFor(c) {
   const d = c.data.replace(/-/g, '');
   let start, end;
   if (c.ora && /^\d{1,2}:\d{2}$/.test(c.ora)) {
     const [h, m] = c.ora.split(':').map(Number);
-    const s = `${String(h).padStart(2, '0')}${String(m).padStart(2, '0')}00`;
-    const eh = String(Math.min(h + 2, 23)).padStart(2, '0');
-    start = `DTSTART;TZID=Europe/Zurich:${d}T${s}`;
-    end = `DTEND;TZID=Europe/Zurich:${d}T${eh}${String(m).padStart(2, '0')}00`;
+    const mm = String(m).padStart(2, '0');
+    start = `DTSTART;TZID=Europe/Zurich:${d}T${String(h).padStart(2, '0')}${mm}00`;
+    end = `DTEND;TZID=Europe/Zurich:${d}T${String(Math.min(h + 2, 23)).padStart(2, '0')}${mm}00`;
   } else {
     start = `DTSTART;VALUE=DATE:${d}`;
     end = `DTEND;VALUE=DATE:${d}`;
   }
   const clean = s => (s || '').replace(/[,;\\]/g, m => '\\' + m).replace(/\n/g, '\\n');
   return [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lampa Sexta Feira//IT', 'BEGIN:VEVENT',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lampa Sexta Feira//EN', 'BEGIN:VEVENT',
     `UID:${c.id}@lampasextafeira.com`, start, end,
-    `SUMMARY:${clean('Lampa Sexta Feira live' + (c.titolo ? ' – ' + c.titolo : ''))}`,
+    `SUMMARY:${clean('Lampa Sexta Feira live' + (title(c) ? ' – ' + title(c) : ''))}`,
     `LOCATION:${clean([c.luogo, c.indirizzo, c.citta].filter(Boolean).join(', '))}`,
     `DESCRIPTION:${clean(c.descrizione)}`,
     'END:VEVENT', 'END:VCALENDAR'
   ].join('\r\n');
 }
 
-/** Dati strutturati per Google (eventi musicali). */
-export function jsonLd(list) {
-  return list.map(c => ({
-    '@context': 'https://schema.org',
-    '@type': 'MusicEvent',
-    name: 'Lampa Sexta Feira' + (c.titolo ? ` – ${c.titolo}` : ` @ ${c.luogo}`),
-    startDate: c.ora ? `${c.data}T${c.ora}` : c.data,
-    eventStatus: c.stato === 'annullato' ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
-    location: { '@type': 'Place', name: c.luogo, address: [c.indirizzo, c.citta].filter(Boolean).join(', ') },
-    image: c.foto ? [new URL(c.foto, location.href).href] : undefined,
-    description: c.descrizione || undefined,
-    performer: { '@type': 'MusicGroup', name: 'Lampa Sexta Feira' },
-    offers: c.biglietti ? { '@type': 'Offer', url: c.biglietti } : undefined
-  }));
+/** schema.org MusicEvent for every show (search engines and AI assistants). */
+export function eventsLd(list) {
+  return list.map(c => {
+    const ev = {
+      '@type': 'MusicEvent',
+      name: `Lampa Sexta Feira live at ${c.luogo}${title(c) ? ` – ${title(c)}` : ''}`,
+      startDate: c.ora ? `${c.data}T${c.ora}` : c.data,
+      eventStatus: c.stato === 'annullato' ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: { '@type': 'Place', name: c.luogo, address: { '@type': 'PostalAddress', addressLocality: c.citta } },
+      performer: { '@id': SITE + '#band' },
+      organizer: { '@id': SITE + '#band' }
+    };
+    if (c.indirizzo) ev.location.address.streetAddress = c.indirizzo;
+    if (c.foto) ev.image = [SITE + c.foto];
+    if (c.descrizione) ev.description = c.descrizione;
+    if (c.biglietti) ev.offers = { '@type': 'Offer', url: c.biglietti, availability: c.stato === 'soldout' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock' };
+    return ev;
+  });
 }
